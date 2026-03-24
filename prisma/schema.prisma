@@ -3,7 +3,7 @@
 
 generator client {
     provider = "prisma-client-js"
-    output   = "../generated/prisma"
+
 }
 
 datasource db {
@@ -64,6 +64,7 @@ model User {
     accounts      Account[]
     sessions      Session[]
     posts         Post[]
+    paciente      Patient[]
 }
 
 model VerificationToken {
@@ -72,4 +73,93 @@ model VerificationToken {
     expires    DateTime
 
     @@unique([identifier, token])
+}
+
+
+
+//parte dos pacientes
+
+// 2. Paciente
+model Patient {
+  id          String   @id @default(cuid())
+  name        String
+  birthDate   DateTime
+  phone       String
+  cpf         String?  @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relacionamento com Usuário
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Relacionamentos com as outras entidades
+  forms       Form[]
+  photos      Photo[]
+  evolutions  Evolution[]
+}
+
+// 3. Formulário de Avaliação
+model Form {
+  id          String   @id @default(cuid())
+  type        FormType // Enum para os tipos de avaliação
+  createdAt   DateTime @default(now())
+
+  // Relacionamento com Paciente
+  patientId   String
+  patient     Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  // Relacionamento: Um formulário tem várias seções
+  sections    FormSection[]
+}
+
+enum FormType {
+  PELVICA
+  OBSTETRICA
+  POSTURAL
+}
+
+// 4. Seções do Formulário
+model FormSection {
+  id            String   @id @default(cuid())
+  sectionNumber Int
+  data          Json     // Aqui entra o array de objetos que discutimos
+  createdAt     DateTime @default(now())
+
+  // Relacionamento com Formulário
+  formId        String
+  form          Form     @relation(fields: [formId], references: [id], onDelete: Cascade)
+}
+
+// 5. Fotos do Paciente
+model Photo {
+  id          String   @id @default(cuid())
+  imageUrl    String
+  description String?
+  createdAt   DateTime @default(now())
+
+  // Relacionamento com Paciente
+  patientId   String
+  patient     Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+}
+
+// 6. Evolução do Paciente
+model Evolution {
+  id          String   @id @default(cuid())
+  text        String   @db.Text
+  createdAt   DateTime @default(now())
+
+  // Relacionamento com Paciente
+  patientId   String
+  patient     Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+}
+
+// 7. Declaração de Comparecimento (Independente)
+model Declaration {
+  id           String   @id @default(cuid())
+  name         String
+  date         DateTime
+  time         Int
+  professional String
+  createdAt    DateTime @default(now())
 }

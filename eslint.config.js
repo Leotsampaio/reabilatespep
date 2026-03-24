@@ -40,9 +40,10 @@ export default tseslint.config(
       reportUnusedDisableDirectives: true,
     },
     languageOptions: {
-      parserOptions: {
-        projectService: true,
-      },
+      parserOptions:  {
+      project: "./tsconfig.json",
+      tsconfigRootDir: import.meta.dirname,
+    },
     },
   },
 );

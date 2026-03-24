@@ -1,9 +1,10 @@
-import "~/styles/globals.css";
-
+import "../styles/globals.css";
+import Navbar from "./_components/navbar";
 import { type Metadata } from "next";
 import { Geist } from "next/font/google";
-
-import { TRPCReactProvider } from "~/trpc/react";
+import { AuthProvider } from "./_components/authprovider";
+import { TRPCReactProvider } from "../trpc/react";
+import Footer from "./_components/footer";
 
 export const metadata: Metadata = {
   title: "Create T3 App",
@@ -22,7 +23,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geist.variable}`}>
       <body>
-        <TRPCReactProvider>{children}</TRPCReactProvider>
+        
+        <TRPCReactProvider>
+        <AuthProvider>
+          <Navbar/>
+           {children}
+          <Footer/>
+        </AuthProvider>
+        </TRPCReactProvider>
+        
       </body>
     </html>
   );

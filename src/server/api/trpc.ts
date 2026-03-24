@@ -28,12 +28,13 @@ import { db } from "~/server/db";
  */
 export const createTRPCContext = async (opts: { headers: Headers }) => {
   const session = await auth();
-
+ 
   return {
     db,
     session,
     ...opts,
   };
+  
 };
 
 /**
@@ -131,3 +132,4 @@ export const protectedProcedure = t.procedure
       },
     });
   });
+
