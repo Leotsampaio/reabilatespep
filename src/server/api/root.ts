@@ -1,23 +1,18 @@
 import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc";
 import { patientRouter } from "./routers/patient";
+import { formRouter } from "./routers/from.ts";
+import { photoRouter } from "./routers/photo.ts";
+import { evolutionRouter } from "./routers/evolution.ts";
+import { declarationRouter } from "./routers/declaration.ts";
 
-/**
- * This is the primary router for your server.
- *
- * All routers added in /api/routers should be manually added here.
- */
 export const appRouter = createTRPCRouter({
   patient: patientRouter,
+  form: formRouter,
+  photo: photoRouter,
+  evolution: evolutionRouter,
+  declaration: declarationRouter,
 });
 
-// export type definition of API
 export type AppRouter = typeof appRouter;
 
-/**
- * Create a server-side caller for the tRPC API.
- * @example
- * const trpc = createCaller(createContext);
- * const res = await trpc.post.all();
- *       ^? Post[]
- */
 export const createCaller = createCallerFactory(appRouter);
